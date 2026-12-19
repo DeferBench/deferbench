@@ -10,3 +10,9 @@ dist/
 build/
 *.egg-info/
 .DS_Store
+
+# Generated experiment runs
+results/runs/
+
+# Local editor and backup files
+*.save
