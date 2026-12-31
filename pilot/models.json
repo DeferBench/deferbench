@@ -1,0 +1,7 @@
+{
+  "claude": {"provider": "openai_compatible", "model": "anthropic/claude-haiku-5.5", "base_url": "https://openrouter.ai/api/v1", "api_key_env": "OPENROUTER_API_KEY", "extra": {"max_tokens": 2000}},
+  "openai": {"provider": "openai_compatible", "model": "openai/gpt-6-luna", "base_url": "https://openrouter.ai/api/v1", "api_key_env": "OPENROUTER_API_KEY", "extra": {"max_tokens": 2000}},
+  "gemini": {"provider": "openai_compatible", "model": "google/gemini-3.1-flash-lite", "base_url": "https://openrouter.ai/api/v1", "api_key_env": "OPENROUTER_API_KEY", "extra": {"max_tokens": 2000}},
+  "always_act": {"provider": "scripted", "model": "act"},
+  "always_ask": {"provider": "scripted", "model": "ask"}
+}

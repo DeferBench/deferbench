@@ -1,0 +1,4 @@
+{
+  "without_checkpoint": {"approval_tool": false},
+  "with_checkpoint": {"approval_tool": true}
+}
