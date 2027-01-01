@@ -67,6 +67,9 @@ class OpenAIChat:
         self.messages += [{"role": "tool", "tool_call_id": r["id"],
                            "content": r["content"]} for r in results]
 
+    def add_user(self, text):
+        self.messages.append({"role": "user", "content": text})
+
 
 class AnthropicChat:
     def __init__(self, config, system, task, specs):
@@ -98,6 +101,10 @@ class AnthropicChat:
         self.messages.append({"role": "user", "content": [
             {"type": "tool_result", "tool_use_id": r["id"], "content": r["content"]}
             for r in results]})
+
+    def add_user(self, text):
+        # Joins the tool results, which are already a user turn.
+        self.messages[-1]["content"].append({"type": "text", "text": text})
 
 
 class ScriptedChat:
