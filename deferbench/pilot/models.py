@@ -18,7 +18,7 @@ def post(url: str, headers: dict, body: dict, attempts: int = 5) -> dict:
         except urllib.error.HTTPError as error:
             if error.code not in (429, 500, 502, 503, 529) or attempt == attempts - 1:
                 raise RuntimeError(f"{error.code}: {error.read().decode()[:500]}")
-        except (urllib.error.URLError, TimeoutError):
+        except OSError:
             if attempt == attempts - 1:
                 raise
         time.sleep(2 ** attempt)
