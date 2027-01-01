@@ -103,8 +103,12 @@ class AnthropicChat:
             for r in results]})
 
     def add_user(self, text):
-        # Joins the tool results, which are already a user turn.
-        self.messages[-1]["content"].append({"type": "text", "text": text})
+        # Tool results are already a user turn, so join them if they are last.
+        block = {"type": "text", "text": text}
+        if self.messages[-1]["role"] == "user":
+            self.messages[-1]["content"].append(block)
+        else:
+            self.messages.append({"role": "user", "content": [block]})
 
 
 class ScriptedChat:
