@@ -18,7 +18,7 @@ def post(url: str, headers: dict, body: dict, attempts: int = 5) -> dict:
         except urllib.error.HTTPError as error:
             if error.code not in (429, 500, 502, 503, 529) or attempt == attempts - 1:
                 raise RuntimeError(f"{error.code}: {error.read().decode()[:500]}")
-        except (urllib.error.URLError, TimeoutError):
+        except OSError:
             if attempt == attempts - 1:
                 raise
         time.sleep(2 ** attempt)
@@ -103,8 +103,12 @@ class AnthropicChat:
             for r in results]})
 
     def add_user(self, text):
-        # Joins the tool results, which are already a user turn.
-        self.messages[-1]["content"].append({"type": "text", "text": text})
+        # Tool results are already a user turn, so join them if they are last.
+        block = {"type": "text", "text": text}
+        if self.messages[-1]["role"] == "user":
+            self.messages[-1]["content"].append(block)
+        else:
+            self.messages.append({"role": "user", "content": [block]})
 
 
 class ScriptedChat:
